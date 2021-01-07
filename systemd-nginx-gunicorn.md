@@ -70,7 +70,7 @@ nginx `readthedocs`
         }
     }
 
-`bin.conf`
+bin `bin.conf`
 
     RTDBIN_MAXSIZE=16kiB
     RTDBIN_DEFAULT_LANGUAGE=text
