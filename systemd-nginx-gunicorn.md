@@ -69,3 +69,12 @@ nginx `readthedocs`
             expires 10m;
         }
     }
+
+`bin.conf`
+
+    RTDBIN_MAXSIZE=16kiB
+    RTDBIN_DEFAULT_LANGUAGE=text
+    RTDBIN_DEFAULT_MAXUSAGE=-1
+    RTDBIN_DEFAULT_LIFETIME=-1
+    REDIS_HOST=localhost
+    REDIS_PORT=6379
