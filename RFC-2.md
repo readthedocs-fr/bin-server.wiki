@@ -1,4 +1,4 @@
-# rtd-bin
+# rtd-bin-server
 
 Ce document est un compte rendu de réunion, il reprend un ordre du jour et acte
 des différentes décisions prises.
