@@ -1,4 +1,4 @@
-# rtd-bin
+# rtd-bin-server
 
 Ce document est une RFC _Request for Comments_, toute critique est la bienvenue
 à partir du moment où elle se veut constructive.
