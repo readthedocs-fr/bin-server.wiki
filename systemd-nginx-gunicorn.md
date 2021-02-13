@@ -7,6 +7,7 @@ systemd `gunicorn@.socket`
     SocketUser=gunicorn
     SocketGroup=www-data
     ListenStream=/run/gunicorn/%i.sock
+    DirectoryMode=755
     SocketMode=770
 
     [Install]
@@ -17,18 +18,27 @@ systemd `gunicorn@.service`
     [Unit]
     Description=Python WSGI HTTP Server for UNIX
     After=network.target syslog.target
+    Requires=gunicorn@%i.socket
 
     [Service]
-    Type=simple
+    Type=notify
     User=gunicorn
     Group=www-data
-    ExecStart=/usr/local/bin/gunicorn --bind unix:/run/gunicorn/%i.sock %i:app
-    EnvironmentFile=/etc/gunicorn/%i.conf
+    ExecStart=/usr/local/bin/gunicorn --config /etc/gunicorn/%i.py --bind unix:/run/gunicorn/%i.sock %i:app
+    ExecReload=/bin/kill -s HUP $MAINPID
+    KillMode=mixed
+    TimeoutStopSec=5
+    EnvironmentFile=/etc/gunicorn/%i.env
+    Restart=on-failure
+    RestartSec=30s
     RuntimeDirectory=gunicorn
     RuntimeDirectoryMode=0755
+    RuntimeDirectoryPreserve=true
+    PrivateTmp=true
 
     [Install]
     WantedBy=multi-user.target
+
 
 nginx `readthedocs`
 
@@ -78,3 +88,4 @@ bin `bin.conf`
     RTDBIN_DEFAULT_LIFETIME=0
     REDIS_HOST=localhost
     REDIS_PORT=6379
+    REDIS_DB=0
