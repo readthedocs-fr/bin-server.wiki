@@ -89,3 +89,9 @@ bin `bin.conf`
     REDIS_HOST=localhost
     REDIS_PORT=6379
     REDIS_DB=0
+
+redis `local.conf`
+
+    supervised systemd
+    maxmemory 10mb
+    maxmemory-policy allkeys-lru
